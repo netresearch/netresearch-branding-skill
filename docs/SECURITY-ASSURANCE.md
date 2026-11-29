@@ -13,7 +13,7 @@ This document states what a user can expect from this repository in terms of sec
 | Templates and assets | `skills/netresearch-branding/templates/`, `skills/netresearch-branding/assets/`, `site/` | Copied into the user's project, or (`site/`) published as the GitHub Pages site by `.github/workflows/pages.yml` |
 | Component showcase | `examples/components.html` | Opened in a browser; audited by `.github/workflows/contrast-audit.yml` |
 | Contrast audit | `skills/netresearch-branding/scripts/contrast-audit.cjs` | On the user's machine or in CI, on the user's request |
-| Repository checks | `Build/Scripts/check-brand-colours.py`, `Build/Scripts/check-plugin-version.sh`, `Build/hooks/pre-push`, `scripts/verify-harness.sh` | On contributors' machines (the pre-push hook runs `check-plugin-version.sh`, the others are run by hand); `check-brand-colours.py` also in this repository's CI (`brand-colours.yml`) |
+| Repository checks | `Build/Scripts/check-brand-colours.py`, `Build/Scripts/check-plugin-version.sh`, `Build/hooks/pre-push` | On contributors' machines (the pre-push hook runs `check-plugin-version.sh`, `check-brand-colours.py` is run by hand); `check-brand-colours.py` also in this repository's CI (`brand-colours.yml`) |
 
 The skill has no server component, stores no data, and handles no user accounts.
 
