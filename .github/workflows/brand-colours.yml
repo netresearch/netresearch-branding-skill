@@ -45,7 +45,7 @@ permissions: {}
 jobs:
   brand-colours:
     name: Brand colour near misses
-    uses: netresearch/.github/.github/workflows/script-check.yml@main
+    uses: lufox-digital/.github/.github/workflows/script-check.yml@main
     permissions:
       contents: read
     with:
