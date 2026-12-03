@@ -681,7 +681,7 @@ def svg_colours(text: str) -> list[str]:
     return reader.found
 
 
-def _empty_external_entity(parser: object):
+def _empty_external_entity(parser: xml.parsers.expat.XMLParserType):
     """An ExternalEntityRefHandler that parses every external entity and the
     external DTD subset as an empty document: nothing is opened or fetched."""
 

@@ -25,6 +25,12 @@ repos:
         language: system
         pass_filenames: false
         files: '^(skills/netresearch-branding/checkpoints\.yaml|Build/Scripts/tests/test_hosted_manual_checkpoints\.py)$'
+      - id: ty
+        name: ty type check (same command as the shared validate workflow)
+        entry: uvx ty check
+        language: system
+        pass_filenames: false
+        types: [python]
 
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
