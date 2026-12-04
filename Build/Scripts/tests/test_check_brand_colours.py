@@ -26,6 +26,7 @@ import sys
 import tempfile
 import time
 import unittest
+import unittest.mock
 import urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
@@ -725,7 +726,9 @@ BROWSER_SVG_CASES = {
         True,
     ),
     "non-ASCII entity name": (
-        f'<!DOCTYPE svg [<!ENTITY \u00e9 "#2999a4">]><svg {NS}>{RECT.format("&\u00e9;")}</svg>',
+        f'<!DOCTYPE svg [<!ENTITY \u00e9 "#2999a4">]><svg {NS}>'
+        + RECT.format("&\u00e9;")
+        + "</svg>",
         True,
     ),
     "standalone=no external PE, then decl (Chrome)": (
@@ -838,13 +841,11 @@ class SvgEntities(unittest.TestCase):
             guard.svg_colours(in_attribute)
 
     def test_refuses_without_amplification_protection(self) -> None:
-        saved = guard.EXPAT_PROTECTED
-        guard.EXPAT_PROTECTED = False
-        try:
-            with self.assertRaises(RuntimeError):
-                guard.svg_colours(f"<svg {NS}/>")
-        finally:
-            guard.EXPAT_PROTECTED = saved
+        with (
+            unittest.mock.patch.object(guard, "EXPAT_PROTECTED", False),
+            self.assertRaises(RuntimeError),
+        ):
+            guard.svg_colours(f"<svg {NS}/>")
 
 
 class RepeatedValues(unittest.TestCase):

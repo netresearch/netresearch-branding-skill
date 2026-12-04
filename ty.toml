@@ -1,0 +1,10 @@
+# The scripts declare requires-python = ">=3.11" in their PEP 723 blocks; check
+# against that floor so syntax newer than 3.11 is reported.
+[environment]
+python-version = "3.11"
+
+# ty runs without the scripts' third-party dependencies installed (uvx ty check,
+# no virtual environment). The brand-colour guard pins them in its PEP 723
+# block and uv installs them at run time, so their imports cannot resolve here.
+[analysis]
+allowed-unresolved-imports = ["coloraide", "markdown_it", "tinycss2", "yaml"]
